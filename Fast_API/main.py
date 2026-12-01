@@ -5,3 +5,8 @@ app = FastAPI(
     description = "I am going to learn Fast API now it's one of the frame work of Python."
 )
 
+@app.get("/")
+def home():
+    return{
+        "message" : "Welcome back Master SK"
+    }

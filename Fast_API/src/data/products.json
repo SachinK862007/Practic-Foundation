@@ -1,0 +1,37 @@
+[
+    {
+        "id" : 1,
+        "name" : "Laptop",
+        "price" : 999.99,
+        "category" : "Electronics",
+        "stock" : 15
+    },
+    {
+        "id" : 2,
+        "name" : "Phone",
+        "price" : 499.99,
+        "category" : "Electronics",
+        "stock" : 30
+    },
+    {
+        "id" : 3,
+        "name" : "Headphone",
+        "price" : 149.99,
+        "category" : "Electronics",
+        "stock" : 50
+    },
+    {
+        "id" : 4,
+        "name" : "T-Shirt",
+        "price" : 19.99,
+        "category" : "Clothing",
+        "stock" : 100
+    },
+    {
+        "id" : 5,
+        "name" : "Running Shoes",
+        "price" : 89.99,
+        "category" : "Clothing",
+        "stock" : 45
+    }
+]

@@ -2,6 +2,6 @@ from pydantic import BaseModel
 
 class CreateProduct(BaseModel):
     name : str
-    price : int
+    price : float = 0.0
     category : str
-    stock : int
+    stock : int = 0

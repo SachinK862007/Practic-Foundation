@@ -1,5 +1,6 @@
 from fastapi import APIRouter, HTTPException
 from src.utils.utils import get_all_products
+from src.DTOs.productschema import CreateProduct
 
 productRout = APIRouter()
 
@@ -36,5 +37,5 @@ def getOneProducts(id:int):
 
 
 @productRout.post("/create")
-def getAllProducts():
-    return []
+def createNewProduct(product:CreateProduct):
+    return product

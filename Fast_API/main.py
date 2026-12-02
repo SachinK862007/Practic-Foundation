@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from src.routs.productrout import productRout
 
 app = FastAPI(
     title = "My Fast API Course",
@@ -12,4 +13,5 @@ def home():
     }
 
 
-# CRUD APIs - products - JSOn file
+app.include_router(productRout, prefix = "/products")
+# CRUD APIs - products - JSON file

@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException
 from src.utils.utils import get_all_products, create_products
-from src.DTOs.productschema import CreateProduct
+from src.DTOs.productschema import CreateProduct, UpdateProduct
 
 productRout = APIRouter()
 
@@ -49,3 +49,49 @@ def createNewProduct(product:CreateProduct):
     create_products(products)
     
     return {"message" : "New Product Created Successfully"}
+
+
+@productRout.put("/update/{id}")
+def updateproduct(product:UpdateProduct, id:int = None):
+
+    if not id:
+        return HTTPExeption(status_code=400, detail = {"error" : "Product ID required"})
+
+    #oneProduct = None
+    allproduct = get_all_products()
+
+    for index, p in enumerate(allproduct):
+        if p["id"] == id:
+
+            changes = {}
+            for k, v in product.model_dump().items():
+                if v is not None:
+                    changes[k] = v
+
+            allproduct[index] = {"id":id, **p, **changes}
+
+
+            create_products(allproduct)
+            return {"message" : "Product Updated Successfully"}
+
+    return HTTPExeption(status_code=400, detail = {"error" : "Product ID not found !"})
+
+
+
+@productRout.delete("/delete/{id}")
+def deleteproduct(id:int = None):
+    if not id:
+        return HTTPExeption(status_code=400, detail = {"error" : "Product ID required"})
+
+    #oneProduct = None
+    allproduct = get_all_products()
+
+    for index, p in enumerate(allproduct):
+        if p["id"] == id:
+
+            allproduct.pop(index)
+            create_products(allproduct)
+            return {"message" : "Product Deleted Successfully"}
+
+    return HTTPExeption(status_code=400, detail = {"error" : "Product ID not found !"})
+

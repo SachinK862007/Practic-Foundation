@@ -95,3 +95,10 @@ def deleteproduct(id:int = None):
 
     return HTTPExeption(status_code=400, detail = {"error" : "Product ID not found !"})
 
+
+
+@productRout.post("/order")
+def placeorder():
+
+    return {"message" : "Order Placed Successfully"}
+    

@@ -97,8 +97,18 @@ def deleteproduct(id:int = None):
 
 
 
+
+###
+This Is be the required data that to Continue the process 
+data = product_id, countity, email
+product_id Is correct 
+count <= product stock
+send a email to the person
+###
+
 @productRout.post("/order")
 def placeorder():
 
     return {"message" : "Order Placed Successfully"}
     
+

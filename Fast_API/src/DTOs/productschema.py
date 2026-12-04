@@ -15,3 +15,7 @@ class UpdateProduct(BaseModel):
     stock : int = None
 
 
+class OrderSchema(BaseModel):
+    stock : int = None
+    product_id : int = None
+    email : str = None

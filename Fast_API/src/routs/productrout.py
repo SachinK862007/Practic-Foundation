@@ -1,6 +1,6 @@
-from fastapi import APIRouter, HTTPException
-from src.utils.utils import get_all_products, create_products
-from src.DTOs.productschema import CreateProduct, UpdateProduct
+from fastapi import APIRouter, HTTPException, BackgroundTasks   
+from src.utils.utils import get_all_products, create_products, simple_send
+from src.DTOs.productschema import CreateProduct, UpdateProduct, OrderSchema
 
 productRout = APIRouter()
 
@@ -98,16 +98,30 @@ def deleteproduct(id:int = None):
 
 
 
-###
-This Is be the required data that to Continue the process 
-data = product_id, countity, email
-product_id Is correct 
-count <= product stock
-send a email to the person
-###
+
 
 @productRout.post("/order")
-def placeorder():
+async def placeorder(OrderDetails : OrderSchema, bgtask:BackgroundTasks):
+
+    count = OrderDetails.count
+    product_id = OrderDetails.product_id
+    email = OrderDetails.email
+
+    oneproduct = None
+    allproduct = get_all_products()
+    for index, p in enumerate(allproduct):
+        if p["id"] == product_id:
+            oneproduct = p
+            break
+
+    if not oneproduct:
+        return HTTPException(status_code=400, detail = {"error" : "Product ID not found !"})
+
+    if oneproduct["stock"] < count:
+        return HTTPException(status_code=400, detail = {"error" : "Product out of stock"})
+
+    bgtask.add_task(simple_send, email)
+    # await simple_send(email)
 
     return {"message" : "Order Placed Successfully"}
     

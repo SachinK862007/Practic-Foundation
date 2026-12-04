@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 
 class CreateProduct(BaseModel):
     name : str
@@ -16,6 +16,6 @@ class UpdateProduct(BaseModel):
 
 
 class OrderSchema(BaseModel):
-    stock : int = None
+    count : int = None
     product_id : int = None
-    email : str = None
+    email : EmailStr = None

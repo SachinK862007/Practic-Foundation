@@ -22,15 +22,15 @@ agent = create_agent(
     system_prompt = prompt
 )
 
-app = FastAPI(
-    title = "MY AI Agent"
-)
-
-add_routes(
-    app,
-    agent,
-    path = "/agent"
-)
+#app = FastAPI(
+#    title = "MY AI Agent"
+#)
+#
+#add_routes(
+#    app,
+#    agent,
+#    path = "/agent"
+#)
 
 
 

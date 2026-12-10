@@ -1,0 +1,9 @@
+-- SELECT email, id FROM users;
+
+-- ALTER TABLE users ADD COLUMN is_active BOOLEAN DEFAULT TRUE;
+
+-- ALTER TABLE users DROP COLUMN is_active;
+
+-- ALTER TABLE users MODIFY COLUMN is_active VARCHAR(100);
+ALTER TABLE users MODIFY COLUMN id INT FIRST ;
+SELECT * FROM users;

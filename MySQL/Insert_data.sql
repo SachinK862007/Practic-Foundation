@@ -1,0 +1,1 @@
+-- Insertion of data in the table 
